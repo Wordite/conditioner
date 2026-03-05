@@ -14,7 +14,7 @@ $c = $config;
 <body>
 
 <!-- Header -->
-<header class="header">
+<header class="header" id="header">
     <div class="container header__inner">
         <a href="#" class="logo">
             <span class="logo__icon">
@@ -73,6 +73,7 @@ $c = $config;
     <div class="container">
         <div class="hero__content">
             <h1 class="hero__heading"><?= htmlspecialchars($c['hero']['heading']) ?></h1>
+            <p class="hero__sub"><?= htmlspecialchars($c['hero']['sub'] ?? 'Качественное климатическое оборудование с профессиональным монтажом и гарантией') ?></p>
             <a href="<?= htmlspecialchars($c['hero']['button_href']) ?>" class="btn"><?= htmlspecialchars($c['hero']['button_text']) ?></a>
         </div>
     </div>
@@ -82,12 +83,12 @@ $c = $config;
 <section class="section" id="about">
     <div class="container">
         <div class="about__grid">
-            <div>
+            <div class="reveal">
                 <div class="section__label"><?= htmlspecialchars($c['about']['label']) ?></div>
                 <h2 class="section__heading"><?= htmlspecialchars($c['about']['heading']) ?></h2>
                 <p class="about__text"><?= htmlspecialchars($c['about']['text']) ?></p>
             </div>
-            <div class="about__image">
+            <div class="about__image reveal reveal-delay-2">
                 <?php if (!empty($c['about']['image']) && file_exists(__DIR__ . '/' . $c['about']['image'])): ?>
                 <img src="<?= htmlspecialchars($c['about']['image']) ?>" alt="О компании" loading="lazy">
                 <?php else: ?>
@@ -103,11 +104,13 @@ $c = $config;
 <!-- Services -->
 <section class="section section--gray" id="services">
     <div class="container">
-        <div class="section__label"><?= htmlspecialchars($c['services']['label']) ?></div>
-        <h2 class="section__heading"><?= htmlspecialchars($c['services']['heading']) ?></h2>
+        <div class="reveal">
+            <div class="section__label"><?= htmlspecialchars($c['services']['label']) ?></div>
+            <h2 class="section__heading"><?= htmlspecialchars($c['services']['heading']) ?></h2>
+        </div>
         <div class="services__grid">
-            <?php foreach ($c['services']['items'] as $service): ?>
-            <div class="service-card">
+            <?php foreach ($c['services']['items'] as $i => $service): ?>
+            <div class="service-card reveal reveal-delay-<?= $i + 1 ?>">
                 <div class="service-card__icon">
                     <?php if ($service['icon'] === 'snowflake'): ?>
                     <svg viewBox="0 0 24 24"><path d="M20.79 13.95l-1.39-.85 1.19-.69a.5.5 0 00-.5-.87l-1.69.98L13 9.28V7l1.35-1.35a.5.5 0 00-.7-.7L12 6.59l-1.65-1.64a.5.5 0 00-.7.7L11 7v2.28L5.6 12.52l-1.69-.98a.5.5 0 00-.5.87l1.19.69-1.39.85a.5.5 0 00.5.87l1.89-1.16L11 17.44V20l-1.65 1.65a.5.5 0 00.7.7L11 21.41V20l1.65 1.65a.5.5 0 00.35.15.5.5 0 00.35-.85L13 20v-2.56l5.4-3.78 1.89 1.16a.5.5 0 00.5-.87zM12 15.28L7.4 12 12 8.72 16.6 12 12 15.28z"/></svg>
@@ -126,14 +129,16 @@ $c = $config;
 </section>
 
 <!-- Advantages -->
-<section class="section">
+<section class="advantages">
     <div class="container">
-        <div class="section__label"><?= htmlspecialchars($c['advantages']['label']) ?></div>
-        <h2 class="section__heading"><?= htmlspecialchars($c['advantages']['heading']) ?></h2>
+        <div class="reveal">
+            <div class="section__label"><?= htmlspecialchars($c['advantages']['label']) ?></div>
+            <h2 class="section__heading"><?= htmlspecialchars($c['advantages']['heading']) ?></h2>
+        </div>
         <div class="advantages__grid">
-            <?php foreach ($c['advantages']['items'] as $adv): ?>
-            <div class="advantage">
-                <div class="advantage__number"><?= htmlspecialchars($adv['number']) ?></div>
+            <?php foreach ($c['advantages']['items'] as $i => $adv): ?>
+            <div class="advantage reveal reveal-delay-<?= $i + 1 ?>">
+                <div class="advantage__number" data-count="<?= htmlspecialchars($adv['number']) ?>"><?= htmlspecialchars($adv['number']) ?></div>
                 <div class="advantage__text"><?= htmlspecialchars($adv['text']) ?></div>
             </div>
             <?php endforeach; ?>
@@ -145,7 +150,7 @@ $c = $config;
 <section class="section section--gray" id="contacts">
     <div class="container">
         <div class="contact__grid">
-            <div class="contact__info">
+            <div class="contact__info reveal">
                 <div class="section__label"><?= htmlspecialchars($c['contact_form']['label']) ?></div>
                 <h2 class="section__heading"><?= htmlspecialchars($c['contact_form']['heading']) ?></h2>
                 <p class="contact__text"><?= htmlspecialchars($c['contact_form']['text']) ?></p>
@@ -164,7 +169,7 @@ $c = $config;
                     </div>
                 </div>
             </div>
-            <form class="form" action="submit.php" method="post">
+            <form class="form reveal reveal-delay-2" action="submit.php" method="post">
                 <?php if (($_GET['status'] ?? '') === 'ok'): ?>
                 <div class="form__alert form__alert--ok">Заявка отправлена! Мы скоро свяжемся с вами.</div>
                 <?php elseif (($_GET['status'] ?? '') === 'error'): ?>
@@ -189,14 +194,67 @@ $c = $config;
 </footer>
 
 <script>
-document.getElementById('burger').addEventListener('click', function () {
-    document.getElementById('nav').classList.toggle('nav--open');
+// Burger toggle with X animation
+const burger = document.getElementById('burger');
+const nav = document.getElementById('nav');
+
+burger.addEventListener('click', function () {
+    this.classList.toggle('burger--active');
+    nav.classList.toggle('nav--open');
 });
+
 document.querySelectorAll('.nav a').forEach(function (link) {
     link.addEventListener('click', function () {
-        document.getElementById('nav').classList.remove('nav--open');
+        burger.classList.remove('burger--active');
+        nav.classList.remove('nav--open');
     });
 });
+
+// Header shadow on scroll
+const header = document.getElementById('header');
+window.addEventListener('scroll', function () {
+    header.classList.toggle('header--scrolled', window.scrollY > 10);
+}, { passive: true });
+
+// Reveal on scroll (IntersectionObserver)
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+reveals.forEach(function (el) { observer.observe(el); });
+
+// Counter animation for advantage numbers
+const countEls = document.querySelectorAll('.advantage__number[data-count]');
+const countObserver = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const raw = el.dataset.count;
+        const match = raw.match(/^(\d+)/);
+        if (!match) return;
+        const target = parseInt(match[1], 10);
+        const suffix = raw.slice(match[1].length);
+        let current = 0;
+        const step = Math.max(1, Math.ceil(target / 40));
+        const interval = setInterval(function () {
+            current += step;
+            if (current >= target) {
+                current = target;
+                clearInterval(interval);
+            }
+            el.textContent = current + suffix;
+        }, 30);
+        countObserver.unobserve(el);
+    });
+}, { threshold: 0.5 });
+
+countEls.forEach(function (el) { countObserver.observe(el); });
 </script>
 
 </body>
